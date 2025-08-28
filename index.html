@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>ماشین حساب اقساط</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    body {
+      font-family: 'Vazir', Tahoma, sans-serif;
+      direction: rtl;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 10px;
+    }
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 1.6em;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      text-align: right;
+      color: #555;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #43a047;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #2e7d32;
+      word-wrap: break-word;
+    }
+    @media (max-width: 400px) {
+      .card {
+        padding: 20px;
+      }
+      h2 {
+        font-size: 1.4em;
+      }
+      input, button {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>محاسبه اقساط</h2>
+
+    <label>مبلغ وام (تومان)</label>
+    <input type="number" id="loanAmount" placeholder="مثلاً 5000000">
+
+    <label>تعداد ماه</label>
+    <input type="number" id="months" placeholder="6 الی 15" min="6" max="15">
+
+    <button onclick="calculateInstallment()">محاسبه قسط</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculateInstallment() {
+      let loan = parseFloat(document.getElementById("loanAmount").value);
+      let months = parseInt(document.getElementById("months").value);
+
+      if (isNaN(loan) || isNaN(months) || loan <= 0 || months < 6 || months > 15) {
+        document.getElementById("result").innerText = "لطفاً مقادیر معتبر وارد کنید (تعداد ماه: 6 تا 15).";
+        return;
+      }
+
+      let fee = ((months + 1) * 40 * loan) / 2400;
+      let total = loan + fee;
+      let installment = total / months;
+
+      document.getElementById("result").innerText =
+        "مبلغ هر قسط: " + installment.toFixed(0).toLocaleString("fa-IR") + " تومان";
+    }
+  </script>
+
+</body>
+</html>
